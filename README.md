@@ -74,7 +74,7 @@ class Abdelrahman extends FlutterDeveloper {
 - 📅 **Guided booking:** pick a service, doctor, branch, date and time, review, then confirm. Selections survive navigation and can be edited from the review step.
 - 💆 **Treatments & results:** treatment progress, before/after results, offers and skin-care guides.
 - 🔐 **Account flow:** register, OTP, password reset and profile setup on a live REST API.
-- 📐 **Adaptive UI:** one Figma design scaled across phone sizes with `flutter_screenutil`, covered by 16 widget and regression tests.
+- 📐 **Adaptive UI:** one Figma design scaled across phone sizes with `flutter_screenutil`, covered by 18 widget and regression tests.
 
 <sub>Account endpoints are live; booking, ratings and clinic content use demo data for now.</sub>
 

@@ -734,7 +734,7 @@ def _sk_phone(uid_, x, y, w, kind):
 def skinhealth(t, mode):
     b = SK[mode]
     W, H = 1200, 560
-    chips = ["Flutter", "Cubit", "Dio", "go_router", "ScreenUtil", "Lottie", "RTL Arabic", "16 tests"]
+    chips = ["Flutter", "Cubit", "Dio", "go_router", "ScreenUtil", "Lottie", "RTL Arabic", "18 tests"]
     xx, cy, chip_svg = 64, 462, []
     for cname in chips:
         w = len(cname) * 8.4 + 26
