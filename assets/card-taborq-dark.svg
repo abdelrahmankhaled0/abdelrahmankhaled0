@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="210" viewBox="0 0 580 210" role="img" aria-label="Taborq — Real-time queue management with live booking and queue tracking.">
+<style>
+  .glow { animation: glow 4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+  
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+</style>
+<defs><radialGradient id="cg"><stop offset="0" stop-color="#6366F1" stop-opacity="0.55"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></radialGradient></defs>
+<rect width="580" height="210" rx="20" fill="#161B22" stroke="#30363D"/>
+<clipPath id="clip"><rect width="580" height="210" rx="20"/></clipPath><g clip-path="url(#clip)"><circle class="glow" cx="540" cy="20" r="170" fill="url(#cg)"/></g>
+<rect x="32" y="28" width="52" height="52" rx="15" fill="#6366F1" fill-opacity=".15"/>
+<g transform="translate(58 54)"><circle cx="0" cy="-8" r="6" fill="#6366F1"/><path d="M-11 9 a11 9 0 0 1 22 0" fill="#6366F1"/><rect x="-16" y="13" width="32" height="4" rx="2" fill="#6366F1" fill-opacity=".5"/></g>
+<text x="100" y="52" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#E6EDF3">Taborq</text>
+<text x="100" y="74" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#6366F1">ITI final project</text>
+<g transform="translate(524 40)"><circle r="16" fill="#21262D" stroke="#30363D"/><path d="M-4 4 L4 -4 M-3 -4 H4 V3" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="32" y="114" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#8B949E">Real-time queue management with live</text><text x="32" y="136" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#8B949E">booking and queue tracking.</text>
+<rect x="32" y="160" width="75.19999999999999" height="26" rx="13" fill="#21262D" stroke="#30363D"/><text x="69.6" y="177.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">Flutter</text><rect x="113.19999999999999" y="160" width="60.0" height="26" rx="13" fill="#21262D" stroke="#30363D"/><text x="143.2" y="177.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">Cubit</text><rect x="179.2" y="160" width="90.39999999999999" height="26" rx="13" fill="#21262D" stroke="#30363D"/><text x="224.39999999999998" y="177.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">Firestore</text>
+</svg>

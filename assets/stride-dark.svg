@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">Stride — featured project</title>
+<desc id="d">Stride is a bilingual Flutter app for tasks, course progress tracking and job applications with duplicate detection.</desc>
+<style>
+  .float { animation: float 6s ease-in-out infinite; }
+  .float2 { animation: float 7s ease-in-out -3s infinite; }
+  .fadein { animation: fadein .8s ease-out both; }
+  .pop { animation: pop 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ring { animation: ring 2.4s cubic-bezier(.2,.8,.2,1); }
+  .shine { animation: shine 5s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes fadein { from { transform: translateY(8px); } to { transform: none; } }
+  @keyframes pop { 0%,70%,100% { transform: scale(1); } 78% { transform: scale(1.035); } 86% { transform: scale(1); } }
+  @keyframes ring { from { stroke-dashoffset: var(--c); } to { stroke-dashoffset: var(--o); } }
+  @keyframes shine { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+</style>
+
+<defs>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#6366F1"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#06B6D4"/>
+  </linearGradient>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/>
+  </linearGradient>
+  <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/>
+  </linearGradient>
+  <radialGradient id="g1"><stop offset="0" stop-color="#6366F1" stop-opacity="0.55"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2"><stop offset="0" stop-color="#06B6D4" stop-opacity="0.55"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
+  </pattern>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".28"/>
+  </filter>
+</defs>
+<rect width="1200" height="560" rx="24" fill="#161B22" stroke="#30363D"/>
+<clipPath id="clip"><rect width="1200" height="560" rx="24"/></clipPath>
+<g clip-path="url(#clip)">
+  <rect width="1200" height="560" fill="url(#grid)"/>
+  <circle class="shine" cx="930" cy="250" r="330" fill="url(#g1)"/>
+  <circle class="shine" cx="1150" cy="520" r="200" fill="url(#g2)"/>
+</g>
+<g class="fadein">
+  <rect x="64" y="52" width="170" height="28" rx="14" fill="url(#acc)"/>
+  <text x="149" y="71" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">FEATURED PROJECT</text>
+  <g transform="translate(64 104) scale(0.1484375)">
+  <rect width="512" height="512" rx="116" fill="url(#logo)"/>
+  <rect x="118" y="336" width="56" height="58" rx="20" fill="#fff" fill-opacity=".35"/>
+  <rect x="228" y="298" width="56" height="96" rx="20" fill="#fff" fill-opacity=".55"/>
+  <rect x="338" y="246" width="56" height="148" rx="20" fill="#fff" fill-opacity=".75"/>
+  <path d="M112 226 L190 290 L382 112" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 106 L392 102 L388 194" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="160" y="152" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="800" fill="#E6EDF3" letter-spacing="-1">Stride</text>
+  <text x="162" y="178" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="url(#acc)">Small steps. Real progress.</text>
+  <text x="64" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#8B949E">An offline-first app for learners &amp; job seekers — designed</text>
+  <text x="64" y="246" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#8B949E">end-to-end: design system, UX flows, motion and accessibility.</text>
+</g>
+<g class="fadein" style="animation-delay:0.2s"><rect x="64" y="284" width="40" height="40" rx="12" fill="#22C55E" fill-opacity=".16"/><circle cx="84" cy="304" r="7" fill="#22C55E"/><text x="120" y="301" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E6EDF3">Tasks</text><text x="120" y="322" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#8B949E">Fast capture, smart ordering, reminders, Undo.</text></g><g class="fadein" style="animation-delay:0.35s"><rect x="64" y="344" width="40" height="40" rx="12" fill="#F59E0B" fill-opacity=".16"/><circle cx="84" cy="364" r="7" fill="#F59E0B"/><text x="120" y="361" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E6EDF3">Learning tracker</text><text x="120" y="382" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#8B949E">Lessons or hours, streaks, finish-date forecast.</text></g><g class="fadein" style="animation-delay:0.5s"><rect x="64" y="404" width="40" height="40" rx="12" fill="#06B6D4" fill-opacity=".16"/><circle cx="84" cy="424" r="7" fill="#06B6D4"/><text x="120" y="421" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#E6EDF3">Job applications</text><text x="120" y="442" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#8B949E">Paste a link — warned before you apply twice.</text></g>
+<rect x="64" y="470" width="126.80000000000001" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="127.4" y="490" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">Flutter 3.50</text><rect x="198.8" y="470" width="68.0" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="232.8" y="490" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">Cubit</text><rect x="274.8" y="470" width="59.6" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="304.6" y="490" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">Hive</text><rect x="342.4" y="470" width="101.60000000000001" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="393.2" y="490" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">go_router</text><rect x="452.0" y="470" width="126.80000000000001" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="515.4" y="490" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">EN / العربية</text><rect x="64" y="510" width="126.80000000000001" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="127.4" y="530" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">Light &amp; Dark</text><rect x="198.8" y="510" width="76.4" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="237.0" y="530" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">Lottie</text><rect x="283.20000000000005" y="510" width="59.6" height="30" rx="15" fill="#21262D" stroke="#30363D"/><text x="313.00000000000006" y="530" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#E6EDF3">a11y</text>
+<g class="float"><rect x="745" y="40" width="225" height="461.24999999999994" rx="31.500000000000004" fill="#0B0C10" filter="url(#shadow)"/>
+<rect x="755.125" y="50.125" width="204.75" height="440.99999999999994" rx="21.375000000000004" fill="#F6F7FB"/>
+<rect x="839.0725" y="56.2675" width="36.855" height="8.19" rx="4.095" fill="#0B0C10"/>
+<text x="767.41" y="84.9325" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.678125" fill="#575B6A">Good morning</text>
+<text x="767.41" y="98.24125000000001" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.285" font-weight="700" fill="#13141A">Hi, Abdelrahman</text>
+<circle cx="937.3525" cy="90.05125000000001" r="9.21375" fill="#6366F1" fill-opacity=".18"/>
+<text x="937.3525" y="94.14625000000001" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.237499999999999" font-weight="700" fill="#6366F1">A</text>
+<rect x="767.41" y="109.5025" width="180.18" height="63.4725" rx="12.285" fill="url(#hero)"/>
+<text x="778.67125" y="126.90625" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.16625" fill="#fff" fill-opacity=".85">Today's focus</text>
+<text x="778.67125" y="143.28625" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.796875" font-weight="700" fill="#fff">3 of 5 done</text>
+<text x="778.67125" y="157.61874999999998" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.654375" fill="#fff" fill-opacity=".9">Keep going, you're on a roll.</text>
+<circle cx="916.8774999999999" cy="141.23874999999998" r="19.451249999999998" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5.1187499999999995"/>
+<circle class="ring" cx="916.8774999999999" cy="141.23874999999998" r="19.451249999999998" fill="none" stroke="#fff" stroke-width="5.1187499999999995" stroke-linecap="round" stroke-dasharray="122.2" stroke-dashoffset="48.9" transform="rotate(-90 916.8774999999999 141.23874999999998)" style="--c:122.2;--o:48.9"/>
+<text x="916.8774999999999" y="144.30999999999997" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.701875" font-weight="700" fill="#fff">60%</text>
+<rect x="767.41" y="183.21249999999998" width="85.995" height="47.092499999999994" rx="10.237499999999999" fill="#FFFFFF" stroke="#E3E4ED"/>
+<rect x="775.6" y="191.40249999999997" width="12.285" height="12.285" rx="3.583125" fill="#F59E0B" fill-opacity=".2"/>
+<circle cx="781.7425" cy="197.545" r="2.8665" fill="#F59E0B"/>
+<text x="775.6" y="213.92499999999998" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.1425" fill="#575B6A">Learning</text>
+<text x="775.6" y="224.16249999999997" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.678125" font-weight="700" fill="#13141A">7-day streak</text>
+<rect x="861.595" y="183.21249999999998" width="85.995" height="47.092499999999994" rx="10.237499999999999" fill="#FFFFFF" stroke="#E3E4ED"/>
+<rect x="869.7850000000001" y="191.40249999999997" width="12.285" height="12.285" rx="3.583125" fill="#06B6D4" fill-opacity=".2"/>
+<circle cx="875.9275" cy="197.545" r="2.8665" fill="#06B6D4"/>
+<text x="869.7850000000001" y="213.92499999999998" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.1425" fill="#575B6A">Job hunt</text>
+<text x="869.7850000000001" y="224.16249999999997" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.678125" font-weight="700" fill="#13141A">4 this week</text>
+<text x="767.41" y="244.63749999999996" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.19" font-weight="700" fill="#13141A">Up next</text>
+<rect x="767.41" y="250.77999999999997" width="180.18" height="25.59375" rx="8.19" fill="#FFFFFF" stroke="#E3E4ED"/>
+<rect x="774.57625" y="258.458125" width="10.237499999999999" height="10.237499999999999" rx="2.5593749999999997" fill="#6366F1"/>
+<path d="M777.135625 263.576875 l2.3546249999999995 2.3546249999999995 l4.095 -4.5045" fill="none" stroke="#fff" stroke-width="1.43325" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="790.95625" y="266.648125" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.16625" font-weight="600" fill="#575B6A" text-decoration="line-through">Finish onboarding flow</text>
+<circle cx="938.3762499999999" cy="263.576875" r="2.66175" fill="#DC2626"/>
+<rect x="767.41" y="281.49249999999995" width="180.18" height="25.59375" rx="8.19" fill="#FFFFFF" stroke="#E3E4ED"/>
+<rect x="774.57625" y="289.170625" width="10.237499999999999" height="10.237499999999999" rx="2.5593749999999997" fill="none" stroke="#575B6A" stroke-width="1.330875"/>
+<text x="790.95625" y="297.36062499999997" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.16625" font-weight="600" fill="#13141A">Apply to 2 Flutter roles</text>
+<circle cx="938.3762499999999" cy="294.28937499999995" r="2.66175" fill="#B45309"/>
+<rect x="767.41" y="312.205" width="180.18" height="25.59375" rx="8.19" fill="#FFFFFF" stroke="#E3E4ED"/>
+<rect x="774.57625" y="319.883125" width="10.237499999999999" height="10.237499999999999" rx="2.5593749999999997" fill="none" stroke="#575B6A" stroke-width="1.330875"/>
+<text x="790.95625" y="328.073125" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.16625" font-weight="600" fill="#13141A">Bloc course · lesson 12</text>
+<circle cx="938.3762499999999" cy="325.001875" r="2.66175" fill="#0E7490"/>
+<rect x="755.125" y="460.41249999999997" width="204.75" height="30.7125" fill="#FFFFFF"/>
+<rect x="764.33875" y="466.55499999999995" width="22.522499999999997" height="11.261249999999999" rx="5.630624999999999" fill="#6366F1" fill-opacity=".2"/>
+<circle cx="775.6" cy="472.18562499999996" r="3.07125" fill="#6366F1"/>
+<rect x="768.43375" y="480.8875" width="14.3325" height="2.457" rx="1.2285" fill="#575B6A" fill-opacity=".6"/>
+<circle cx="816.55" cy="472.18562499999996" r="3.07125" fill="#575B6A"/>
+<rect x="809.38375" y="480.8875" width="14.3325" height="2.457" rx="1.2285" fill="#575B6A" fill-opacity=".6"/>
+<circle cx="857.5" cy="472.18562499999996" r="3.07125" fill="#575B6A"/>
+<rect x="850.33375" y="480.8875" width="14.3325" height="2.457" rx="1.2285" fill="#575B6A" fill-opacity=".6"/>
+<circle cx="898.45" cy="472.18562499999996" r="3.07125" fill="#575B6A"/>
+<rect x="891.28375" y="480.8875" width="14.3325" height="2.457" rx="1.2285" fill="#575B6A" fill-opacity=".6"/>
+<circle cx="939.4" cy="472.18562499999996" r="3.07125" fill="#575B6A"/>
+<rect x="932.23375" y="480.8875" width="14.3325" height="2.457" rx="1.2285" fill="#575B6A" fill-opacity=".6"/></g>
+<g class="float2"><rect x="925" y="86" width="225" height="461.24999999999994" rx="31.500000000000004" fill="#0B0C10" filter="url(#shadow)"/>
+<rect x="935.125" y="96.125" width="204.75" height="440.99999999999994" rx="21.375000000000004" fill="#0E0F13"/>
+<rect x="1019.0725" y="102.2675" width="36.855" height="8.19" rx="4.095" fill="#0B0C10"/>
+<text x="947.41" y="137.07500000000002" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.285" font-weight="700" fill="#ECEDF3">Log application</text>
+<text x="947.41" y="149.36" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.654375" font-weight="600" fill="#A2A6B6">Job link</text>
+<rect x="947.41" y="153.455" width="180.18" height="22.522499999999997" rx="7.16625" fill="#16171D" stroke="#6366F1" stroke-width="1.2285"/>
+<text x="955.6" y="167.78750000000002" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="6.1425" fill="#ECEDF3">linkedin.com/jobs/view/3912…</text>
+<g class="pop"><rect x="947.41" y="184.16750000000002" width="180.18" height="57.33" rx="9.21375" fill="#45300A"/>
+<text x="956.62375" y="199.52375" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.780499999999999" font-weight="700" fill="#FDE68A">You already applied to this job</text>
+<text x="956.62375" y="211.80875000000003" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.34725" fill="#FDE68A">Flutter Developer at Acme · Nov 3 · Interview</text>
+<text x="1118.37625" y="231.26000000000002" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.961499999999999" font-weight="700" fill="#FDE68A">View it</text>
+<text x="1084.5925" y="231.26000000000002" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.961499999999999" font-weight="700" fill="#FDE68A">Add anyway</text></g>
+<text x="947.41" y="251.735" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.654375" font-weight="600" fill="#A2A6B6">Company</text>
+<rect x="947.41" y="255.83" width="180.18" height="22.522499999999997" rx="7.16625" fill="#16171D" stroke="#2A2D37"/>
+<text x="955.6" y="270.1625" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.16625" fill="#ECEDF3">Acme</text>
+<text x="947.41" y="286.5425" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.654375" font-weight="600" fill="#A2A6B6">Role</text>
+<rect x="947.41" y="290.63750000000005" width="180.18" height="22.522499999999997" rx="7.16625" fill="#16171D" stroke="#2A2D37"/>
+<text x="955.6" y="304.97" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.16625" fill="#ECEDF3">Flutter Developer</text>
+<text x="947.41" y="321.35" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.654375" font-weight="600" fill="#A2A6B6">Where did you find it?</text>
+<rect x="947.41" y="326.46875" width="48.7305" height="15.35625" rx="7.678125" fill="#6366F1" fill-opacity=".2" stroke="#6366F1"/>
+<text x="971.7752499999999" y="336.70625" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.449624999999999" font-weight="600" fill="#6366F1">LinkedIn</text>
+<rect x="1001.25925" y="326.46875" width="40.131" height="15.35625" rx="7.678125" fill="#16171D" fill-opacity="1" stroke="#2A2D37"/>
+<text x="1021.32475" y="336.70625" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.449624999999999" font-weight="600" fill="#ECEDF3">Wuzzuf</text>
+<rect x="1046.509" y="326.46875" width="40.131" height="15.35625" rx="7.678125" fill="#16171D" fill-opacity="1" stroke="#2A2D37"/>
+<text x="1066.5745" y="336.70625" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.449624999999999" font-weight="600" fill="#ECEDF3">Indeed</text>
+<rect x="1091.75875" y="326.46875" width="48.7305" height="15.35625" rx="7.678125" fill="#16171D" fill-opacity="1" stroke="#2A2D37"/>
+<text x="1116.124" y="336.70625" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.449624999999999" font-weight="600" fill="#ECEDF3">Referral</text>
+<rect x="947.41" y="500.27" width="180.18" height="24.57" rx="8.19" fill="#4F46E5"/>
+<text x="1037.5" y="516.138125" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7.98525" font-weight="700" fill="#fff">Save application</text></g>
+</svg>
