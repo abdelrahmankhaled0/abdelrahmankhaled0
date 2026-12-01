@@ -14,12 +14,13 @@
 
 ## 👋 About me
 
-I'm a **Flutter developer** based in **Cairo, Egypt**, currently a Software Engineer (Flutter) at **Code for Software**. I care about the whole product, not just the code: clear user flows, consistent design systems, smooth motion, and apps that everyone can use.
+I'm a **Flutter developer** based in **Cairo, Egypt**. Most recently I was a Software Engineer (Flutter) at **Code for Software** (Jun – Dec 2026), and I'm now open to new Flutter roles and freelance projects. I care about the whole product, not just the code: clear user flows, consistent design systems, smooth motion, and apps that everyone can use.
 
 ```dart
 class Abdelrahman extends FlutterDeveloper {
   final location   = 'Cairo, Egypt 🇪🇬';
-  final role       = 'Software Engineer (Flutter) @ Code for Software';
+  final role       = 'Flutter Developer · open to work';
+  final previously = 'Software Engineer (Flutter) @ Code for Software · Jun–Dec 2026';
   final education  = ['ITI · Front-End & Cross-Platform Mobile', 'DEPI · Flutter Development'];
   final loves      = ['Clean Architecture', 'Bloc / Cubit', 'Design systems', 'Accessibility'];
   final building   = 'Stride — tasks, learning & job-hunt tracking in one app';
