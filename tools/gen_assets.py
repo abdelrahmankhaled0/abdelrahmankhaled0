@@ -600,6 +600,208 @@ def albararah(t, mode):
 </svg>"""
 
 
+# --------------------------------------------------------------------- Skin Health spotlight
+FONT_SK = "'Noto Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, sans-serif"
+SKIN_LOGO_B64 = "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"
+SK = {
+    "dark": dict(card="#17100C", border="#33231B", text="#F4ECE4", muted="#BBA999", gold="#D6A55C", goldtxt="#E3B877",
+                 chip="#241811", glow="0.42", pat="#D6A55C", pat_o="0.06"),
+    "light": dict(card="#FBF8F3", border="#E8DDD0", text="#2C1810", muted="#6E5B50", gold="#C4924A", goldtxt="#8A5A1A",
+                  chip="#F0E6D8", glow="0.30", pat="#6B3427", pat_o="0.05"),
+}
+SKS = dict(screen="#FBF8F3", card="#FFFFFF", text="#2C1810", muted="#8A766B", border="#E2D8CF",
+           brown="#6B3427", gold="#C4924A", nude="#F0EAE0", green="#4A7C59", red="#A63228")
+
+
+def _sx(x, y, s, size, fill, weight=500, anchor="end", extra=""):
+    if _AR_RE.search(s):
+        s = "‫" + s + "‬"
+    return (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="{FONT_SK}" font-size="{size:.1f}" '
+            f'font-weight="{weight}" fill="{fill}" {extra}>{escape(s)}</text>')
+
+
+def _sk_nav(sx, sy, sw, sh, u, active):
+    c = SKS
+    ny = sy + sh - 30 * u
+    out = [f'<rect x="{sx}" y="{ny}" width="{sw}" height="{30*u}" fill="{c["card"]}"/>',
+           f'<rect x="{sx}" y="{ny}" width="{sw}" height="{0.6*u}" fill="{c["border"]}"/>']
+    for i in range(5):
+        nx = sx + sw - sw * (i + 0.5) / 5
+        on = i == active
+        if on:
+            out.append(f'<rect x="{nx - 12*u}" y="{ny + 5*u}" width="{24*u}" height="{12*u}" rx="{6*u}" fill="{c["brown"]}" fill-opacity=".14"/>')
+        out.append(f'<circle cx="{nx}" cy="{ny + 11*u}" r="{3*u}" fill="{c["brown"] if on else c["muted"]}"/>')
+        out.append(f'<rect x="{nx - 7*u}" y="{ny + 20*u}" width="{14*u}" height="{2.4*u}" rx="{1.2*u}" fill="{c["muted"]}" fill-opacity=".5"/>')
+    return "".join(out)
+
+
+def _sk_phone(uid_, x, y, w, kind):
+    c = SKS
+    h = w * 2.05
+    r = w * 0.14
+    pad = w * 0.045
+    sx, sy, sw, sh = x + pad, y + pad, w - 2 * pad, h - 2 * pad
+    u = sw / 200
+    cx, cw = sx + 12 * u, sw - 24 * u
+    rx_ = cx + cw
+    p = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="#1A0E0A" filter="url(#shadow)"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="none" stroke="#C4924A" stroke-opacity=".35"/>',
+         f'<clipPath id="{uid_}"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="{r - pad}"/></clipPath>',
+         f'<g clip-path="url(#{uid_})"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{c["screen"]}"/>']
+    yy = sy + 24 * u
+    if kind == "home":
+        p += [f'<circle cx="{rx_ - 9*u}" cy="{yy + 8*u}" r="{9*u}" fill="#C49A88"/>',
+              f'<circle cx="{rx_ - 9*u}" cy="{yy + 5.5*u}" r="{3.4*u}" fill="#fff" fill-opacity=".85"/>',
+              f'<path d="M{rx_ - 15.5*u} {yy + 14*u} a{6.5*u} {5*u} 0 0 1 {13*u} 0z" fill="#fff" fill-opacity=".85"/>',
+              _sx(rx_ - 24*u, yy + 6*u, "الرئيسية", 9.5*u, c["text"], 800),
+              _sx(rx_ - 24*u, yy + 14*u, "جلستك القادمة في الانتظار", 5.4*u, c["muted"], 500),
+              f'<circle cx="{cx + 8*u}" cy="{yy + 8*u}" r="{8*u}" fill="{c["card"]}" stroke="{c["border"]}"/>',
+              f'<circle cx="{cx + 8*u}" cy="{yy + 8*u}" r="{2.4*u}" fill="{c["gold"]}"/>']
+        yy += 26 * u
+        # current treatment card (brown hero)
+        p += [f'<rect x="{cx}" y="{yy}" width="{cw}" height="{70*u}" rx="{12*u}" fill="url(#skHero)"/>',
+              f'<circle cx="{cx + 22*u}" cy="{yy + 10*u}" r="{34*u}" fill="#fff" fill-opacity=".05"/>',
+              _sx(rx_ - 10*u, yy + 14*u, "العلاج الحالي", 6*u, "#EBD3AE", 600),
+              _sx(rx_ - 10*u, yy + 28*u, "إزالة الشعر بالليزر", 10.5*u, "#FFFFFF", 800),
+              _sx(rx_ - 10*u, yy + 40*u, "الجلسة القادمة: 17 سبتمبر — 05:30 م", 5.6*u, "#F4E4CC", 500),
+              _sx(cx + 10*u, yy + 52*u, "٦٠٪", 6.4*u, "#F6D9A3", 800, "start"),
+              _sx(rx_ - 10*u, yy + 52*u, "تقدّم العلاج", 5.6*u, "#F4E4CC", 600),
+              f'<rect x="{cx + 10*u}" y="{yy + 57*u}" width="{cw - 20*u}" height="{4.2*u}" rx="{2.1*u}" fill="#fff" fill-opacity=".22"/>',
+              f'<rect class="grow" x="{cx + 10*u + (cw - 20*u)*0.4}" y="{yy + 57*u}" width="{(cw - 20*u)*0.6}" height="{4.2*u}" rx="{2.1*u}" fill="#E8B96A"/>']
+        yy += 80 * u
+        # quick actions
+        labs = ["إحجز موعداً", "الأطباء", "العلاجات", "النتائج"]
+        tw = (cw - 3 * 6*u) / 4
+        for i, lab in enumerate(labs):
+            bx = rx_ - (i + 1) * tw - i * 6*u
+            p += [f'<rect x="{bx}" y="{yy}" width="{tw}" height="{36*u}" rx="{9*u}" fill="{c["card"]}" stroke="{c["border"]}"/>',
+                  f'<rect x="{bx + tw/2 - 8*u}" y="{yy + 6*u}" width="{16*u}" height="{15*u}" rx="{5*u}" fill="{c["nude"]}"/>',
+                  f'<circle cx="{bx + tw/2}" cy="{yy + 13.5*u}" r="{3*u}" fill="{c["brown"] if i == 0 else c["gold"]}"/>',
+                  _sx(bx + tw/2, yy + 30*u, lab, 4.8*u, c["text"], 700, "middle")]
+        yy += 46 * u
+        # doctors
+        p += [_sx(rx_, yy + 6*u, "أطباؤنا المتميزون", 7.4*u, c["text"], 800),
+              _sx(cx, yy + 6*u, "عرض الكل", 5.4*u, c["gold"], 700, "start")]
+        yy += 12 * u
+        dw = (cw - 6*u) / 2
+        for i, (nm, rt) in enumerate([("الطبيبة", "٤.٩"), ("الطبيب", "٤.٨")]):
+            bx = rx_ - (i + 1) * dw - i * 6*u
+            p += [f'<rect x="{bx}" y="{yy}" width="{dw}" height="{52*u}" rx="{10*u}" fill="{c["card"]}" stroke="{c["border"]}"/>',
+                  f'<circle cx="{bx + dw - 16*u}" cy="{yy + 17*u}" r="{9*u}" fill="#E8D9C4"/>',
+                  f'<circle cx="{bx + dw - 16*u}" cy="{yy + 14.5*u}" r="{3.4*u}" fill="{c["brown"]}" fill-opacity=".55"/>',
+                  f'<path d="M{bx + dw - 22.5*u} {yy + 24*u} a{6.5*u} {5*u} 0 0 1 {13*u} 0z" fill="{c["brown"]}" fill-opacity=".55"/>',
+                  _sx(bx + dw - 30*u, yy + 14*u, nm, 5.8*u, c["text"], 800),
+                  _sx(bx + dw - 30*u, yy + 22*u, "★ " + rt, 5.2*u, c["gold"], 800),
+                  f'<rect x="{bx + 8*u}" y="{yy + 34*u}" width="{dw - 16*u}" height="{12*u}" rx="{6*u}" fill="{c["brown"]}"/>',
+                  _sx(bx + dw/2, yy + 42*u, "إحجز معه", 5.4*u, "#FFFFFF", 700, "middle")]
+        p.append(_sk_nav(sx, sy, sw, sh, u, 0))
+    else:  # booking review
+        p += [_sx(rx_, yy + 8*u, "مراجعة الحجز", 10*u, c["text"], 800),
+              _sx(rx_, yy + 17*u, "راجعي التفاصيل قبل التأكيد", 5.4*u, c["muted"], 500)]
+        # stepper
+        yy += 30 * u
+        for i in range(5):
+            bx = rx_ - i * ((cw - 10*u) / 4) - 5*u
+            done = True
+            p.append(f'<circle cx="{bx}" cy="{yy}" r="{5*u}" fill="{c["brown"]}"/>')
+            p.append(f'<path d="M{bx - 2.2*u} {yy} l{1.6*u} {1.6*u} l{2.8*u} {-3.2*u}" fill="none" stroke="#fff" stroke-width="{1.1*u}" stroke-linecap="round" stroke-linejoin="round"/>')
+            if i < 4:
+                p.append(f'<rect x="{bx - (cw - 10*u)/4 + 5*u}" y="{yy - 0.5*u}" width="{(cw - 10*u)/4 - 10*u}" height="{1*u}" fill="{c["brown"]}"/>')
+        yy += 14 * u
+        rows = [("الخدمة", "إزالة الشعر بالليزر"), ("الطبيب", "الطبيبة"), ("الفرع", "الرياض — العليا"),
+                ("التاريخ", "الخميس، 17 سبتمبر"), ("الوقت", "05:30 م")]
+        p.append(f'<rect x="{cx}" y="{yy}" width="{cw}" height="{len(rows)*24*u + 8*u}" rx="{12*u}" fill="{c["card"]}" stroke="{c["border"]}"/>')
+        for i, (k, v) in enumerate(rows):
+            ry = yy + 8*u + i * 24*u
+            p += [f'<rect x="{rx_ - 22*u}" y="{ry + 2*u}" width="{14*u}" height="{14*u}" rx="{5*u}" fill="{c["nude"]}"/>',
+                  f'<circle cx="{rx_ - 15*u}" cy="{ry + 9*u}" r="{2.6*u}" fill="{c["gold"]}"/>',
+                  _sx(rx_ - 28*u, ry + 7*u, k, 5*u, c["muted"], 600),
+                  _sx(rx_ - 28*u, ry + 15*u, v, 6.6*u, c["text"], 800),
+                  f'<text x="{cx + 10*u}" y="{ry + 12*u}" font-family="{FONT_SK}" font-size="{5*u}" font-weight="700" fill="{c["gold"]}">{escape(chr(0x202b) + "تعديل" + chr(0x202c))}</text>']
+            if i < len(rows) - 1:
+                p.append(f'<rect x="{cx + 10*u}" y="{ry + 20.5*u}" width="{cw - 20*u}" height="{0.6*u}" fill="{c["border"]}"/>')
+        yy += len(rows) * 24*u + 18*u
+        p += [f'<rect x="{cx}" y="{yy}" width="{cw}" height="{22*u}" rx="{11*u}" fill="{c["brown"]}"/>',
+              _sx(cx + cw/2, yy + 14*u, "تأكيد الحجز", 7.4*u, "#FFFFFF", 800, "middle"),
+              f'<rect x="{cx}" y="{yy + 28*u}" width="{cw}" height="{18*u}" rx="{9*u}" fill="none" stroke="{c["border"]}"/>',
+              _sx(cx + cw/2, yy + 40*u, "تعديل الموعد", 6.2*u, c["muted"], 700, "middle")]
+        p.append(_sk_nav(sx, sy, sw, sh, u, 1))
+    p.append("</g>")
+    p.append(f'<rect x="{sx + sw/2 - 18*u}" y="{sy + 6*u}" width="{36*u}" height="{8*u}" rx="{4*u}" fill="#1A0E0A"/>')
+    return "\n".join(p)
+
+
+def skinhealth(t, mode):
+    b = SK[mode]
+    W, H = 1200, 560
+    chips = ["Flutter", "Cubit", "Dio", "go_router", "ScreenUtil", "Lottie", "RTL Arabic", "16 tests"]
+    xx, cy, chip_svg = 64, 462, []
+    for cname in chips:
+        w = len(cname) * 8.4 + 26
+        if xx + w > 650:
+            xx, cy = 64, cy + 40
+        chip_svg.append(f'<rect x="{xx}" y="{cy}" width="{w}" height="30" rx="15" fill="{b["chip"]}" stroke="{b["border"]}"/>'
+                        f'<text x="{xx + w/2}" y="{cy + 20}" text-anchor="middle" font-family="{FONT}" font-size="13.5" font-weight="600" fill="{b["text"]}">{escape(cname)}</text>')
+        xx += w + 8
+    feats = [("#C4924A", "Guided booking", "Service, doctor, branch, date and time, then review."),
+             ("#A63228", "Treatments & results", "Progress tracking, before / after and care guides."),
+             ("#4A7C59", "Secure account", "Register, OTP and password reset on a live REST API.")]
+    feat_svg = []
+    for i, (col, title, desc) in enumerate(feats):
+        fy = 292 + i * 56
+        feat_svg.append(
+            f'<g class="fadein" style="animation-delay:{.2 + i*.15}s">'
+            f'<rect x="64" y="{fy}" width="38" height="38" rx="12" fill="{col}" fill-opacity=".16"/>'
+            f'<circle cx="83" cy="{fy + 19}" r="7" fill="{col}"/><circle cx="83" cy="{fy + 19}" r="2.6" fill="{b["card"]}"/>'
+            f'<text x="118" y="{fy + 16}" font-family="{FONT}" font-size="18" font-weight="700" fill="{b["text"]}">{escape(title)}</text>'
+            f'<text x="118" y="{fy + 36}" font-family="{FONT}" font-size="14.5" fill="{b["muted"]}">{escape(desc)}</text></g>')
+    dots = "".join(f'<circle cx="{30 + c_*60 + (30 if r % 2 else 0)}" cy="{26 + r*52}" r="2.2"/>' for r in range(11) for c_ in range(21))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
+<title id="t">Skin Health — featured project</title>
+<desc id="d">Skin Health is an Arabic-first Flutter app for a dermatology clinic: guided booking, treatment progress, before and after results, care guides and a secure account flow.</desc>
+<style>
+  .float {{ animation: float 6s ease-in-out infinite; }}
+  .float2 {{ animation: float 7s ease-in-out -3s infinite; }}
+  .fadein {{ animation: fadein .8s ease-out both; }}
+  .shine {{ animation: shine 4s ease-in-out infinite; }}
+  .grow {{ animation: grow 2.6s cubic-bezier(.2,.8,.2,1); transform-box: fill-box; transform-origin: right center; }}
+  @keyframes float {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-12px); }} }}
+  @keyframes fadein {{ from {{ transform: translateY(8px); }} to {{ transform: none; }} }}
+  @keyframes shine {{ 0%,100% {{ opacity: .55; }} 50% {{ opacity: 1; }} }}
+  @keyframes grow {{ from {{ transform: scaleX(.05); }} to {{ transform: scaleX(1); }} }}
+  {REDUCED}
+</style>
+<defs>
+  <linearGradient id="skHero" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4A36"/><stop offset="1" stop-color="#5A2A1F"/></linearGradient>
+  <linearGradient id="skGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4924A"/><stop offset="1" stop-color="#EBC98A"/></linearGradient>
+  <radialGradient id="skG1"><stop offset="0" stop-color="#C4924A" stop-opacity="{b['glow']}"/><stop offset="1" stop-color="#C4924A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="skG2"><stop offset="0" stop-color="#A63228" stop-opacity="{b['glow']}"/><stop offset="1" stop-color="#A63228" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".30"/></filter>
+</defs>
+<rect width="{W}" height="{H}" rx="24" fill="{b['card']}" stroke="{b['border']}"/>
+<clipPath id="clip"><rect width="{W}" height="{H}" rx="24"/></clipPath>
+<g clip-path="url(#clip)">
+  <g fill="{b['pat']}" fill-opacity="{b['pat_o']}">{dots}</g>
+  <circle class="shine" cx="930" cy="250" r="340" fill="url(#skG1)"/>
+  <circle class="shine" cx="1160" cy="540" r="210" fill="url(#skG2)"/>
+</g>
+<g class="fadein">
+  <rect x="64" y="50" width="214" height="28" rx="14" fill="url(#skGold)"/>
+  <text x="171" y="69" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="800" fill="#2C1810" letter-spacing="1">FEATURED · CLINIC APP</text>
+  <rect x="64" y="100" width="76" height="76" rx="20" fill="#FBF8F3" stroke="#E2D8CF"/>
+  <image x="70" y="106" width="64" height="64" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{SKIN_LOGO_B64}" xlink:href="data:image/png;base64,{SKIN_LOGO_B64}"/>
+  <text x="160" y="148" font-family="{FONT}" font-size="48" font-weight="800" fill="{b['text']}" letter-spacing="-1">Skin Health</text>
+  <text x="162" y="176" font-family="{FONT}" font-size="17" font-weight="600" fill="{b['goldtxt']}">Clinic care, from booking to results.</text>
+  <text x="64" y="224" font-family="{FONT}" font-size="17" fill="{b['muted']}">An Arabic-first dermatology clinic app, designed end to end:</text>
+  <text x="64" y="246" font-family="{FONT}" font-size="17" fill="{b['muted']}">booking flow, treatment tracking, RTL and adaptive sizing.</text>
+</g>
+{''.join(feat_svg)}
+{''.join(chip_svg)}
+<g class="float">{_sk_phone("skA", 698, 38, 228, "home")}</g>
+<g class="float2">{_sk_phone("skB", 950, 84, 228, "book")}</g>
+</svg>"""
+
+
 # --------------------------------------------------------------------- footer / divider
 def footer(t):
     W, H = 1200, 120
@@ -625,6 +827,7 @@ if __name__ == "__main__":
             f"header-{mode}.svg": header(t, "Abdelrahman"),
             f"stride-{mode}.svg": spotlight(t),
             f"albararah-{mode}.svg": albararah(t, mode),
+            f"skinhealth-{mode}.svg": skinhealth(t, mode),
             f"footer-{mode}.svg": footer(t),
         }
         for p in PROJECTS:

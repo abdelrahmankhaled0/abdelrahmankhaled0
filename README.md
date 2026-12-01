@@ -60,6 +60,24 @@ class Abdelrahman extends FlutterDeveloper {
 - 💼 **Job applications:** paste a link and get warned *before* applying twice, even when the URL has different tracking params. A status timeline and follow-up reminders included.
 - 🎨 **Design system:** light/dark tokens, WCAG-AA contrast, RTL, adaptive phone/tablet layouts, and Lottie celebrations that respect *reduce motion*.
 
+## 🌿 Also featured: Skin Health
+
+<a href="https://github.com/abdelrahmankhaled0/Skin-Health">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/skinhealth-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/skinhealth-light.svg" />
+    <img alt="Skin Health — an Arabic-first Flutter app for a dermatology clinic: guided booking, treatment tracking, before and after results and a secure account flow." src="assets/skinhealth-dark.svg" width="100%" />
+  </picture>
+</a>
+
+**[Skin Health](https://github.com/abdelrahmankhaled0/Skin-Health)** is an Arabic-first (RTL) app for a dermatology clinic, built with Cubit and go_router.
+- 📅 **Guided booking:** pick a service, doctor, branch, date and time, review, then confirm. Selections survive navigation and can be edited from the review step.
+- 💆 **Treatments & results:** treatment progress, before/after results, offers and skin-care guides.
+- 🔐 **Account flow:** register, OTP, password reset and profile setup on a live REST API.
+- 📐 **Adaptive UI:** one Figma design scaled across phone sizes with `flutter_screenutil`, covered by 16 widget and regression tests.
+
+<sub>Account endpoints are live; booking, ratings and clinic content use demo data for now.</sub>
+
 ## 🧩 More projects
 
 <p align="center">
