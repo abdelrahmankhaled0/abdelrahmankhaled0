@@ -9,7 +9,8 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/3bdelra7man-khaled"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="mailto:abdelrahmankhaledh@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Say%20hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="https://github.com/abdelrahmankhaled0/CodeDo"><img alt="Latest project: Stride" src="https://img.shields.io/badge/Latest-Stride-6366F1?style=for-the-badge&logo=flutter&logoColor=white" /></a>
+  <a href="https://github.com/abdelrahmankhaled0/elbarara"><img alt="Latest project: Al-Bararah" src="https://img.shields.io/badge/Latest-Al--Bararah-0F5132?style=for-the-badge&logo=flutter&logoColor=white" /></a>
+  <a href="https://github.com/abdelrahmankhaled0/CodeDo"><img alt="Project: Stride" src="https://img.shields.io/badge/Also-Stride-6366F1?style=for-the-badge&logo=flutter&logoColor=white" /></a>
 </p>
 
 ## 👋 About me
@@ -26,7 +27,25 @@ class Abdelrahman extends FlutterDeveloper {
 }
 ```
 
-## 🚀 Featured project
+## 🕌 New: Al-Bararah (البررة)
+
+<a href="https://github.com/abdelrahmankhaled0/elbarara">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/albararah-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/albararah-light.svg" />
+    <img alt="Al-Bararah — an Arabic-first Flutter Islamic companion app: Quran with tafsir and word meanings, prayer times, Qibla compass, zakat calculator and Hijri calendar." src="assets/albararah-dark.svg" width="100%" />
+  </picture>
+</a>
+
+**[Al-Bararah](https://github.com/abdelrahmankhaled0/elbarara)** is an Arabic-first Islamic companion app (with English) built on a live REST API of 33 endpoints.
+- 📖 **Quran study suite:** tafsir, word-by-word meanings, mutashabihat and audio recitation.
+- 🕋 **Prayer & Qibla:** adhan reminders, calculation methods and a live compass.
+- 🧮 **Zakat & Hijri tools:** live nisab, wealth and crop zakat, and a calendar converter.
+- 🎨 **Design:** an emerald and gold token system, full RTL, light/dark themes. [Read the case study →](https://abdelrahman-khaled-dev.vercel.app/albararah)
+
+<sub>Banner phones are UI design previews, not device screenshots.</sub>
+
+## 🚀 Also featured: Stride
 
 <a href="https://github.com/abdelrahmankhaled0/CodeDo">
   <picture>

@@ -367,6 +367,239 @@ def card(t, slug, title, kind, lines, stack, color, icon):
 </svg>"""
 
 
+# --------------------------------------------------------------------- Al-Bararah spotlight
+import math
+import re as _re
+
+_AR_RE = _re.compile("[ء-يٱ-ۓ]")
+FONT_AR = "'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, serif"
+
+BR = {
+    "dark": dict(card="#0F1B15", border="#22362C", text="#EAF1EC", muted="#9DB0A5", pri="#2E8B57",
+                 gold="#D4AF37", goldtxt="#E2C25A", chip="#162A20", glow="0.5", pat="#D4AF37", pat_o="0.07"),
+    "light": dict(card="#FFFFFF", border="#E6DFD0", text="#1A1D1A", muted="#566058", pri="#0F5132",
+                  gold="#C59B27", goldtxt="#7A5C08", chip="#F1EBDD", glow="0.30", pat="#0F5132", pat_o="0.07"),
+}
+BRS = {  # phone screen palettes
+    "light": dict(screen="#FAF8F5", card="#FFFFFF", text="#1A1D1A", muted="#6B726C", border="#EAE4D8",
+                  pri="#0F5132", gold="#C59B27", tint="#E8EEEA"),
+    "dark": dict(screen="#0B1410", card="#13221B", text="#EAF1EC", muted="#93A59A", border="#22362C",
+                 pri="#2E8B57", gold="#D4AF37", tint="#1A3326"),
+}
+
+
+def _tx(x, y, s, size, fill, weight=500, anchor="end", font=None, extra=""):
+    """Text helper: forces RTL paragraph order for Arabic so mixed digits/punctuation read correctly."""
+    if _AR_RE.search(s):
+        s = "‫" + s + "‬"
+    ff = font or (FONT_AR if font is None and _AR_RE.search(s) else FONT)
+    return (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="{ff}" font-size="{size:.1f}" '
+            f'font-weight="{weight}" fill="{fill}" {extra}>{escape(s)}</text>')
+
+
+def _star(cx, cy, r, inner=0.72, pts=8):
+    p = []
+    for i in range(pts * 2):
+        rad = r if i % 2 == 0 else r * inner
+        a = -math.pi / 2 + i * math.pi / pts
+        p.append(f"{cx + rad*math.cos(a):.1f} {cy + rad*math.sin(a):.1f}")
+    return "M" + "L".join(p) + "Z"
+
+
+def _bar_logo(x, y, s, gold):
+    k = s / 100
+    return (f'<g transform="translate({x} {y}) scale({k})"><rect width="100" height="100" rx="24" fill="url(#brLogo)"/>'
+            f'<path d="{_star(50, 50, 34)}" fill="none" stroke="{gold}" stroke-width="3"/>'
+            f'<path d="{_star(50, 50, 21)}" fill="none" stroke="{gold}" stroke-opacity=".6" stroke-width="2"/>'
+            f'<circle cx="50" cy="50" r="9" fill="none" stroke="{gold}" stroke-width="3"/><circle cx="50" cy="50" r="2.6" fill="{gold}"/></g>')
+
+
+def _bar_nav(sx, sy, sw, sh, u, sc, active):
+    ny = sy + sh - 30 * u
+    out = [f'<rect x="{sx}" y="{ny}" width="{sw}" height="{30*u}" fill="{sc["card"]}"/>',
+           f'<rect x="{sx}" y="{ny}" width="{sw}" height="{0.6*u}" fill="{sc["border"]}"/>']
+    for i in range(5):
+        nx = sx + sw - sw * (i + 0.5) / 5
+        on = i == active
+        if on:
+            out.append(f'<rect x="{nx - 12*u}" y="{ny + 5*u}" width="{24*u}" height="{12*u}" rx="{6*u}" fill="{sc["pri"]}" fill-opacity=".2"/>')
+        out.append(f'<circle cx="{nx}" cy="{ny + 11*u}" r="{3*u}" fill="{sc["pri"] if on else sc["muted"]}"/>')
+        out.append(f'<rect x="{nx - 7*u}" y="{ny + 20*u}" width="{14*u}" height="{2.4*u}" rx="{1.2*u}" fill="{sc["muted"]}" fill-opacity=".55"/>')
+    return "".join(out)
+
+
+def _bar_phone(uid_, x, y, w, sc, kind):
+    h = w * 2.05
+    r = w * 0.14
+    pad = w * 0.045
+    sx, sy, sw, sh = x + pad, y + pad, w - 2 * pad, h - 2 * pad
+    u = sw / 200
+    cx, cw = sx + 12 * u, sw - 24 * u
+    rx_ = cx + cw
+    p = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="#0A0C0B" filter="url(#shadow)"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="none" stroke="#D4AF37" stroke-opacity=".28"/>',
+         f'<clipPath id="{uid_}"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="{r - pad}"/></clipPath>',
+         f'<g clip-path="url(#{uid_})"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{sc["screen"]}"/>']
+    yy = sy + 24 * u
+    if kind == "home":
+        # hero
+        p += [f'<rect x="{cx}" y="{yy}" width="{cw}" height="{54*u}" rx="{12*u}" fill="url(#brHero)"/>',
+              f'<path d="{_star(cx + 40*u, yy + 40*u, 26*u)}" fill="none" stroke="#fff" stroke-opacity=".10"/>',
+              f'<path d="{_star(cx + 100*u, yy + 8*u, 20*u)}" fill="none" stroke="#fff" stroke-opacity=".08"/>',
+              f'<circle cx="{cx + 24*u}" cy="{yy + 27*u}" r="{11*u}" fill="#F3E7B6"/>',
+              f'<circle cx="{cx + 29*u}" cy="{yy + 24*u}" r="{10*u}" fill="#14573A"/>',
+              _tx(rx_ - 10*u, yy + 17*u, "صباح الخير", 12*u, "#F6F1E4", 800),
+              _tx(rx_ - 10*u, yy + 31*u, "٦ جمادى الآخرة ١٤٤٨ هـ", 7.4*u, "#E2C25A", 700),
+              _tx(rx_ - 10*u, yy + 44*u, "الثلاثاء ١٧ نوفمبر ٢٠٢٦", 6*u, "#F6F1E4", 500, extra='fill-opacity=".8"')]
+        yy += 62 * u
+        # prayer card
+        p += [f'<rect x="{cx}" y="{yy}" width="{cw}" height="{68*u}" rx="{11*u}" fill="{sc["card"]}" stroke="{sc["border"]}"/>',
+              _tx(rx_ - 9*u, yy + 12*u, "القاهرة، مصر", 5.8*u, sc["muted"], 600),
+              _tx(rx_ - 9*u, yy + 22*u, "صلاة الظهر بعد", 6*u, sc["muted"], 500),
+              _tx(rx_ - 9*u, yy + 38*u, "٠١:٢٤:٣٩", 15*u, sc["pri"], 800),
+              _tx(cx + 9*u, yy + 36*u, "١١:٤٩ ص", 8*u, sc["gold"], 800, "start"),
+              f'<rect x="{cx + 9*u}" y="{yy + 43*u}" width="{cw - 18*u}" height="{3.4*u}" rx="{1.7*u}" fill="{sc["gold"]}" fill-opacity=".2"/>',
+              f'<rect class="grow" x="{cx + 9*u + (cw - 18*u)*0.4}" y="{yy + 43*u}" width="{(cw - 18*u)*0.6}" height="{3.4*u}" rx="{1.7*u}" fill="{sc["gold"]}"/>']
+        names = ["الفجر", "الظهر", "العصر", "المغرب"]
+        cwid = (cw - 18*u - 3 * 4*u) / 4
+        for i, n in enumerate(names):
+            bx = rx_ - 9*u - (i + 1) * cwid - i * 4*u
+            nxt = i == 1
+            p += [f'<rect x="{bx}" y="{yy + 51*u}" width="{cwid}" height="{12*u}" rx="{5*u}" fill="{sc["pri"] if nxt else "none"}" stroke="{sc["pri"] if nxt else sc["border"]}"/>',
+                  _tx(bx + cwid/2, yy + 59.2*u, n, 5.4*u, "#fff" if nxt else sc["text"], 700, "middle")]
+        yy += 76 * u
+        # ayah card
+        p += [f'<rect x="{cx}" y="{yy}" width="{cw}" height="{66*u}" rx="{11*u}" fill="{sc["card"]}" stroke="{sc["border"]}"/>',
+              f'<path d="{_star(cx + cw/2, yy + 36*u, 30*u)}" fill="none" stroke="{sc["gold"]}" stroke-opacity=".14"/>',
+              f'<circle cx="{rx_ - 14*u}" cy="{yy + 12*u}" r="{5*u}" fill="{sc["gold"]}" fill-opacity=".2"/>',
+              _tx(rx_ - 23*u, yy + 14*u, "آية اليوم", 7*u, sc["text"], 800),
+              _tx(cx + cw/2, yy + 42*u, "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", 16*u, sc["text"], 400, "middle", FONT_AR),
+              _tx(cx + cw/2, yy + 58*u, "سورة الشرح · الآية ٦", 5.6*u, sc["muted"], 500, "middle")]
+        yy += 74 * u
+        # quick access
+        tw = (cw - 3 * 6*u) / 4
+        for i, lab in enumerate(["القبلة", "الزكاة", "المتشابهات", "الأدعية"]):
+            bx = rx_ - (i + 1) * tw - i * 6*u
+            p += [f'<rect x="{bx}" y="{yy}" width="{tw}" height="{38*u}" rx="{9*u}" fill="{sc["card"]}" stroke="{sc["border"]}"/>',
+                  f'<rect x="{bx + tw/2 - 8*u}" y="{yy + 6*u}" width="{16*u}" height="{16*u}" rx="{5*u}" fill="{sc["tint"]}"/>',
+                  f'<circle cx="{bx + tw/2}" cy="{yy + 14*u}" r="{3*u}" fill="{sc["pri"]}"/>',
+                  _tx(bx + tw/2, yy + 31*u, lab, 5.2*u, sc["text"], 700, "middle")]
+        p.append(_bar_nav(sx, sy, sw, sh, u, sc, 0))
+    else:  # qibla
+        mx = sx + sw / 2
+        cy_ = yy + 118 * u
+        R = 58 * u
+        p += [_tx(mx, yy + 10*u, "اتجاه القبلة", 9.5*u, sc["text"], 800, "middle"),
+              _tx(mx, yy + 40*u, "١٣٥°", 27*u, sc["pri"], 800, "middle"),
+              _tx(mx, yy + 52*u, "جنوب شرق", 6*u, sc["muted"], 500, "middle"),
+              f'<circle class="shine" cx="{mx}" cy="{cy_ - R}" r="{22*u}" fill="url(#brGlow)"/>',
+              f'<circle cx="{mx}" cy="{cy_}" r="{R + 4*u}" fill="{sc["card"]}" stroke="{sc["gold"]}" stroke-width="{1.6*u}"/>']
+        ticks = []
+        for d in range(0, 360, 10):
+            a = math.radians(d)
+            long_ = d % 30 == 0
+            r1 = R - (9 * u if long_ else 5 * u)
+            ticks.append(f'<line x1="{mx + R*math.sin(a):.1f}" y1="{cy_ - R*math.cos(a):.1f}" x2="{mx + r1*math.sin(a):.1f}" y2="{cy_ - r1*math.cos(a):.1f}" '
+                         f'stroke="{sc["gold"] if long_ else sc["muted"]}" stroke-width="{1.3*u if long_ else 0.7*u}" stroke-linecap="round" stroke-opacity="{1 if long_ else .6}"/>')
+        for d, lab in [(0, "ش"), (90, "ق"), (180, "ج"), (270, "غ")]:
+            a = math.radians(d)
+            lx, ly = mx + (R - 20*u) * math.sin(a), cy_ - (R - 20*u) * math.cos(a)
+            ticks.append(f'<g transform="rotate({d} {lx:.1f} {ly:.1f})">{_tx(lx, ly + 3.2*u, lab, 9*u, sc["pri"], 800, "middle")}</g>')
+        p.append(f'<g class="spin" style="transform-origin:{mx:.1f}px {cy_:.1f}px">{"".join(ticks)}</g>')
+        p += [f'<path d="M{mx} {cy_ - 40*u} L{mx - 5*u} {cy_} L{mx + 5*u} {cy_} Z" fill="{sc["gold"]}"/>',
+              f'<path d="M{mx - 5*u} {cy_} L{mx + 5*u} {cy_} L{mx} {cy_ + 18*u} Z" fill="{sc["muted"]}" fill-opacity=".4"/>',
+              f'<circle cx="{mx}" cy="{cy_}" r="{4.2*u}" fill="{sc["card"]}" stroke="{sc["gold"]}" stroke-width="{1.4*u}"/>',
+              f'<rect x="{mx - 7*u}" y="{cy_ - R - 8*u}" width="{14*u}" height="{15*u}" rx="{2.4*u}" fill="#0B0F0D" stroke="#D4AF37" stroke-width="{.7*u}"/>',
+              f'<rect x="{mx - 7*u}" y="{cy_ - R - 3.6*u}" width="{14*u}" height="{2.8*u}" fill="#D4AF37"/>']
+        chip_y = cy_ + R + 14 * u
+        p += [f'<rect x="{mx - 52*u}" y="{chip_y}" width="{104*u}" height="{16*u}" rx="{8*u}" fill="{sc["pri"]}" fill-opacity=".16"/>',
+              _tx(mx + 6*u, chip_y + 10.6*u, "تم ضبط اتجاه القبلة", 6.4*u, sc["pri"], 800, "middle"),
+              f'<path d="M{mx - 40*u} {chip_y + 8*u} l{2.4*u} {2.4*u} l{4.4*u} {-4.8*u}" fill="none" stroke="{sc["pri"]}" stroke-width="{1.4*u}" stroke-linecap="round" stroke-linejoin="round"/>',
+              f'<rect x="{cx}" y="{chip_y + 22*u}" width="{cw}" height="{26*u}" rx="{9*u}" fill="{sc["card"]}" stroke="{sc["border"]}"/>',
+              _tx(rx_ - 9*u, chip_y + 33*u, "المسافة إلى مكة المكرمة", 5.8*u, sc["muted"], 600),
+              _tx(rx_ - 9*u, chip_y + 43*u, "١٬٢٧٠ كم", 9.5*u, sc["text"], 800)]
+        p.append(_bar_nav(sx, sy, sw, sh, u, sc, 3))
+    p.append("</g>")
+    p.append(f'<rect x="{sx + sw/2 - 18*u}" y="{sy + 6*u}" width="{36*u}" height="{8*u}" rx="{4*u}" fill="#0A0C0B"/>')
+    return "\n".join(p)
+
+
+def albararah(t, mode):
+    b = BR[mode]
+    W, H = 1200, 560
+    other = "dark" if mode == "light" else "light"
+    chips = ["Flutter", "Cubit", "Retrofit", "GetIt", "go_router", "just_audio", "AR / EN", "Light & Dark"]
+    xx, cy, chip_svg = 64, 462, []
+    for c in chips:
+        w = len(c) * 8.4 + 26
+        if xx + w > 650:
+            xx, cy = 64, cy + 40
+        chip_svg.append(f'<rect x="{xx}" y="{cy}" width="{w}" height="30" rx="15" fill="{b["chip"]}" stroke="{b["border"]}"/>'
+                        f'<text x="{xx + w/2}" y="{cy + 20}" text-anchor="middle" font-family="{FONT}" font-size="13.5" font-weight="600" fill="{b["text"]}">{escape(c)}</text>')
+        xx += w + 8
+    feats = [("#2E8B57", "Quran study suite", "Tafsir, word-by-word meanings, mutashabihat, audio."),
+             ("#D4AF37", "Prayer & Qibla", "Adhan reminders, calculation methods, live compass."),
+             ("#14B8A6", "Zakat & Hijri tools", "Live nisab, wealth + crop zakat, calendar converter.")]
+    feat_svg = []
+    for i, (col, title, desc) in enumerate(feats):
+        fy = 292 + i * 56
+        feat_svg.append(
+            f'<g class="fadein" style="animation-delay:{.2 + i*.15}s">'
+            f'<rect x="64" y="{fy}" width="38" height="38" rx="12" fill="{col}" fill-opacity=".16"/>'
+            f'<path d="{_star(83, fy + 19, 10)}" fill="{col}"/>'
+            f'<text x="118" y="{fy + 16}" font-family="{FONT}" font-size="18" font-weight="700" fill="{b["text"]}">{escape(title)}</text>'
+            f'<text x="118" y="{fy + 36}" font-family="{FONT}" font-size="14.5" fill="{b["muted"]}">{escape(desc)}</text></g>')
+    pat = "".join(f'<path d="{_star(40 + c*80 + (40 if r % 2 else 0), 30 + r*44, 20, .62)}" />' for r in range(14) for c in range(16))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
+<title id="t">Al-Bararah — featured project</title>
+<desc id="d">Al-Bararah is an Arabic-first Flutter Islamic companion app: Quran with tafsir and word meanings, prayer times, Qibla compass, azkar, zakat calculator and Hijri calendar.</desc>
+<style>
+  .float {{ animation: float 6s ease-in-out infinite; }}
+  .float2 {{ animation: float 7s ease-in-out -3s infinite; }}
+  .fadein {{ animation: fadein .8s ease-out both; }}
+  .shine {{ animation: shine 4s ease-in-out infinite; }}
+  .spin {{ animation: spin 60s linear infinite; }}
+  .grow {{ animation: grow 2.6s cubic-bezier(.2,.8,.2,1); transform-box: fill-box; transform-origin: right center; }}
+  @keyframes float {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-12px); }} }}
+  @keyframes fadein {{ from {{ transform: translateY(8px); }} to {{ transform: none; }} }}
+  @keyframes shine {{ 0%,100% {{ opacity: .55; }} 50% {{ opacity: 1; }} }}
+  @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
+  @keyframes grow {{ from {{ transform: scaleX(.05); }} to {{ transform: scaleX(1); }} }}
+  {REDUCED}
+</style>
+<defs>
+  <linearGradient id="brHero" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D26"/><stop offset="1" stop-color="#1B6E47"/></linearGradient>
+  <linearGradient id="brLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F5132"/><stop offset="1" stop-color="#1B6E47"/></linearGradient>
+  <linearGradient id="brGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C59B27"/><stop offset="1" stop-color="#F0D77A"/></linearGradient>
+  <radialGradient id="brG1"><stop offset="0" stop-color="#2E8B57" stop-opacity="{b['glow']}"/><stop offset="1" stop-color="#2E8B57" stop-opacity="0"/></radialGradient>
+  <radialGradient id="brG2"><stop offset="0" stop-color="#D4AF37" stop-opacity="{b['glow']}"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+  <radialGradient id="brGlow"><stop offset="0" stop-color="#E2C25A" stop-opacity=".75"/><stop offset="1" stop-color="#E2C25A" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".30"/></filter>
+</defs>
+<rect width="{W}" height="{H}" rx="24" fill="{b['card']}" stroke="{b['border']}"/>
+<clipPath id="clip"><rect width="{W}" height="{H}" rx="24"/></clipPath>
+<g clip-path="url(#clip)">
+  <g fill="none" stroke="{b['pat']}" stroke-opacity="{b['pat_o']}">{pat}</g>
+  <circle class="shine" cx="930" cy="250" r="340" fill="url(#brG1)"/>
+  <circle class="shine" cx="1160" cy="540" r="210" fill="url(#brG2)"/>
+</g>
+<g class="fadein">
+  <rect x="64" y="50" width="232" height="28" rx="14" fill="url(#brGold)"/>
+  <text x="180" y="69" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="800" fill="#1A1D1A" letter-spacing="1">NEW · FEATURED PROJECT</text>
+  {_bar_logo(64, 100, 76, "#E2C25A")}
+  <text x="160" y="148" font-family="{FONT}" font-size="48" font-weight="800" fill="{b['text']}" letter-spacing="-1">Al-Bararah</text>
+  {_tx(646, 150, "البررة", 50, b['gold'], 700, "end", "'Aref Ruqaa', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif")}
+  <text x="162" y="176" font-family="{FONT}" font-size="17" font-weight="600" fill="{b['goldtxt']}">One calm companion for daily worship.</text>
+  <text x="64" y="224" font-family="{FONT}" font-size="17" fill="{b['muted']}">An Arabic-first Islamic app on a live REST API (33 endpoints),</text>
+  <text x="64" y="246" font-family="{FONT}" font-size="17" fill="{b['muted']}">built with Cubit, full RTL, and light &amp; dark themes.</text>
+</g>
+{''.join(feat_svg)}
+{''.join(chip_svg)}
+<g class="float">{_bar_phone("phA", 698, 38, 228, BRS[mode], "home")}</g>
+<g class="float2">{_bar_phone("phB", 950, 84, 228, BRS[other], "qibla")}</g>
+</svg>"""
+
+
 # --------------------------------------------------------------------- footer / divider
 def footer(t):
     W, H = 1200, 120
@@ -391,6 +624,7 @@ if __name__ == "__main__":
         files = {
             f"header-{mode}.svg": header(t, "Abdelrahman"),
             f"stride-{mode}.svg": spotlight(t),
+            f"albararah-{mode}.svg": albararah(t, mode),
             f"footer-{mode}.svg": footer(t),
         }
         for p in PROJECTS:
